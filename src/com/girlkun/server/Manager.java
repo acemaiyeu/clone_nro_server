@@ -737,6 +737,10 @@ public class Manager {
                         ItemMobReward item = new ItemMobReward(itemId, mapDrop,
                                 new int[]{Integer.parseInt(quantity[0]), Integer.parseInt(quantity[1])},
                                 new int[]{Integer.parseInt(ratio[0]), Integer.parseInt(ratio[1])}, gender);
+                        if (item.getTemp() == null) {
+                            System.out.println("Missing itemId=" + itemId + " mobId=" + mobId + " file=" + fileEntry.getName());
+                            continue;
+                        }
                         if (item.getTemp().type == 30) { // sao pha lê
                             item.setRatio(new int[]{20, Integer.parseInt(ratio[1])});
                         }
@@ -770,15 +774,19 @@ public class Manager {
 
             //load notify
             folder = new File("data/girlkun/notify");
-            for (File fileEntry : folder.listFiles()) {
-                if (!fileEntry.isDirectory()) {
-                    StringBuffer notify = new StringBuffer(fileEntry.getName().substring(0, fileEntry.getName().lastIndexOf("."))).append("<>");
-                    BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(fileEntry), "UTF-8"));
-                    String line = null;
-                    while ((line = br.readLine()) != null) {
-                        notify.append(line + "\n");
+            File[] notifyFiles = folder.listFiles();
+            if (notifyFiles != null) {
+                for (File fileEntry : notifyFiles) {
+                    if (!fileEntry.isDirectory()) {
+                        StringBuffer notify = new StringBuffer(fileEntry.getName().substring(0, fileEntry.getName().lastIndexOf("."))).append("<>");
+                        BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(fileEntry), "UTF-8"));
+                        String line = null;
+                        while ((line = br.readLine()) != null) {
+                            notify.append(line + "\n");
+                        }
+                        br.close();
+                        NOTIFY.add(notify.toString());
                     }
-                    NOTIFY.add(notify.toString());
                 }
             }
             Logger.success("Load notify thành công (" + NOTIFY.size() + ")\n");

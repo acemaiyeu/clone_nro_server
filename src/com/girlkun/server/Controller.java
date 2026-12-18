@@ -532,7 +532,11 @@ public class Controller implements IMessageHandler {
                     break;
                 case 44:
                     if (player != null) {
-                        Service.getInstance().chat(player, _msg.reader().readUTF());
+                        String chatText = _msg.reader().readUTF();
+                        if (player.nPoint != null && player.nPoint.handleChatTargetStat(chatText)) {
+                            break;
+                        }
+                        Service.getInstance().chat(player, chatText);
                     }
                     break;
                 case 32:
@@ -590,7 +594,7 @@ public class Controller implements IMessageHandler {
                 case -29:
                     messageNotLogin(_session, _msg);
                     break;
-                case -30:
+                case -30:;
                     messageSubCommand(_session, _msg);
                     break;
                 case -15: // về nhà
@@ -832,13 +836,13 @@ public class Controller implements IMessageHandler {
 
         if (TaskService.gI().getIdTask(player) == ConstTask.TASK_0_0) {
             NpcService.gI().createTutorial(player, -1,
-                    "Chào mừng " + player.name + " đến với Ngọc rồng online server Tabi\n"
+                    "Chào mừng " + player.name + " đến với Ngọc rồng online server Almo\n"
                     + "Nhiệm vụ đầu tiên của bạn là di chuyển\n"
                     + "Bạn hãy di chuyển nhân vật theo mũi tên chỉ hướng");
         } else {
             NpcService.gI().createTutorial(player, -1,
-                    "Chào mừng " + player.name + " đến với Ngọc rồng online server Tabi\n"
-                    + " Để hiểu rõ về cơ chế cũng như xem Giftcode Máy chủ Server Tabi vui lòng bấm vào mục Chức năng -> Thông báo\n"
+                    "Chào mừng " + player.name + " đến với Ngọc rồng online server Almo\n"
+                    + " Để hiểu rõ về cơ chế cũng như xem Giftcode Máy chủ Server Almo vui lòng bấm vào mục Chức năng -> Thông báo\n"
                     + "Chúc anh em chơi game vui vẻ");
         }
         if (GoiRongXuong.gI().playerRongXuong != null
@@ -915,8 +919,8 @@ public class Controller implements IMessageHandler {
     }
 
     private void sendThongBaoServer(Player player) {
-        Service.getInstance().sendThongBaoFromAdmin(player, "|5| Ngọc rồng Tabi\n|6| Chào mừng bạn đến với Ngọc rồng Tabi\n"
-                + "Server với nhiều tính năng phù hợp cho anh em cày cuốc lâu dài\n|1| Chúc mọi người chơi Game vui vẻ !!!");
+        Service.getInstance().sendThongBaoFromAdmin(player, "|5| Ngọc rồng Almo\n|6| Chào mừng bạn đến với Ngọc rồng Almo\n"
+                + "Server với nhiều tính năng phù hợp cho anh em cày cuốc lâu dài\n|1| 100% cày chay không nạp !!!\n|2| Chúc mọi người chơi Game vui vẻ !!!");
     }
 
     private void clearVTSK(Player player) {

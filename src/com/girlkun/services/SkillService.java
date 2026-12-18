@@ -500,59 +500,48 @@ public class SkillService {
     }
 
     private void useSkillAttack(Player player, Player plTarget, Mob mobTarget) {
-        try {
+    try {
+        if (player == null || player.playerSkill == null || player.playerSkill.skillSelect == null) {
+            return;
+        }
         if (!player.isBoss) {
-            if (player.isTrieuhoipet && ((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac != -1
-                    && ((Thu_TrieuHoi) player).masterr.TrieuHoipet != null) {
-                if (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel < 100) {
-                    if (((Thu_TrieuHoi) player).masterr.itemTimesieucap != null && ((Thu_TrieuHoi) player).masterr.itemTimesieucap.isUseXiMuoi) { //x3 kinh ngiệm Chiến Thần khi xài Xí Muội
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiExpThanThu += (Util.nextInt(10000, 50000) * 3);
-                    } else {
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiExpThanThu += Util.nextInt(10000, 50000);
+            if (player.isTrieuhoipet) {
+                Thu_TrieuHoi petTH = (Thu_TrieuHoi) player;
+                if (petTH.masterr != null && petTH.masterr.TrieuHoiCapBac != -1
+                        && petTH.masterr.TrieuHoipet != null) {
+                    if (petTH.masterr.TrieuHoiLevel < 100) {
+                        if (petTH.masterr.itemTimesieucap != null && petTH.masterr.itemTimesieucap.isUseXiMuoi) { //x3 kinh ngiệm Chiến Thần khi xài Xí Muội
+                            petTH.masterr.TrieuHoiExpThanThu += (Util.nextInt(10000, 50000) * 3);
+                        } else {
+                            petTH.masterr.TrieuHoiExpThanThu += Util.nextInt(10000, 50000);
+                        }
+                        if ((petTH.masterr.TrieuHoiExpThanThu >= 3000000L + petTH.masterr.TrieuHoiLevel * 1500000L)
+                                && petTH.masterr.TrieuHoiLevel < 100) {
+                            petTH.masterr.TrieuHoiLevel++;
+                            petTH.masterr.TrieuHoiExpThanThu = 0;
+                            petTH.masterr.TrieuHoiDame += Util.GioiHannext(10000,
+                                    10000L + ((petTH.masterr.TrieuHoiCapBac + 1) * 1000L));
+                            petTH.masterr.TrieuHoiHP += Util.GioiHannext(50000,
+                                    50000L + ((petTH.masterr.TrieuHoiCapBac + 1) * 5000L));
+                        }
                     }
-                    if ((((Thu_TrieuHoi) player).masterr.TrieuHoiExpThanThu >= 3000000L + ((Thu_TrieuHoi) player).masterr.TrieuHoiLevel * 1500000L)
-                            && ((Thu_TrieuHoi) player).masterr.TrieuHoiLevel < 100) {
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiLevel++;
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiExpThanThu = 0;
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiDame += Util.GioiHannext(10000,
-                                10000L + ((((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac + 1) * 1000L));
-                        ((Thu_TrieuHoi) player).masterr.TrieuHoiHP += Util.GioiHannext(50000,
-                                50000L + ((((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac + 1) * 5000L));
+                    if (petTH.masterr.TrieuHoiCapBac >= 8
+                            && petTH.masterr.TrieuHoiCapBac <= 10) {
+                        if (Util.isTrue(10f, 100)) {
+                            int tnhan = (petTH.masterr.TrieuHoiLevel + 1) * 20;
+                            petTH.masterr.inventory.ruby += tnhan;
+                            Service.gI().sendThongBao(petTH.masterr,
+                                    "Bạn vừa nhận " + tnhan + " Hồng ngọc, Do Chiến Thần tìm được");
+                            Service.gI().sendMoney(petTH.masterr);
+                        }
                     }
                 }
-                if (((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac >= 8
-                        && ((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac <= 10) {
-                    if (Util.isTrue(10f, 100)) {
-                        int tnhan = (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel + 1) * 20;
-                        ((Thu_TrieuHoi) player).masterr.inventory.ruby += tnhan;
-                        Service.gI().sendThongBao(((Thu_TrieuHoi) player).masterr,
-                                "Bạn vừa nhận " + tnhan + " Hồng ngọc, Do Chiến Thần tìm được");
-                        Service.gI().sendMoney(((Thu_TrieuHoi) player).masterr);
-                    }
-                }
-//                if (((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac == 7
-//                        || ((Thu_TrieuHoi) player).masterr.TrieuHoiCapBac == 10) {
-//                    if (Util.isTrue(0.01f, 100)) {
-//                        int tnnhan = Util.nextInt(1, 4);
-//                        if (tnnhan == 1) {
-//                            ((Thu_TrieuHoi) player).masterr.nPoint.hpg += (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel
-//                                    + 1) * 20;
-//                        } else if (tnnhan == 2) {
-//                            ((Thu_TrieuHoi) player).masterr.nPoint.mpg += (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel
-//                                    + 1) * 20;
-//                        } else if (tnnhan == 3) {
-//                            ((Thu_TrieuHoi) player).masterr.nPoint.defg += (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel
-//                                    + 1) * 20;
-//                        } else if (tnnhan == 4) {
-//                            ((Thu_TrieuHoi) player).masterr.nPoint.dameg += (((Thu_TrieuHoi) player).masterr.TrieuHoiLevel
-//                                    + 1) * 5;
-//                        }
-//                    }
-//                }
             } else if (player.isPet) {
                 if (player.nPoint.stamina > 0) {
                     player.nPoint.numAttack++;
-                    boolean haveCharmPet = ((Pet) player).master.charms.tdDeTu > System.currentTimeMillis();
+                    boolean haveCharmPet = ((Pet) player).master != null
+                            && ((Pet) player).master.charms != null
+                            && ((Pet) player).master.charms.tdDeTu > System.currentTimeMillis();
                     if (haveCharmPet ? player.nPoint.numAttack >= 5 : player.nPoint.numAttack >= 2) {
                         player.nPoint.numAttack = 0;
                         player.nPoint.stamina--;
@@ -563,7 +552,7 @@ public class SkillService {
                 }
             } else {
                 if (player.nPoint.stamina > 0) {
-                    if (player.charms.tdDeoDai < System.currentTimeMillis()) {
+                    if (player.charms == null || player.charms.tdDeoDai < System.currentTimeMillis()) {
                         player.nPoint.numAttack++;
                         if (player.nPoint.numAttack == 5) {
                             player.nPoint.numAttack = 0;
@@ -624,7 +613,7 @@ public class SkillService {
                     //ném cầu
                     player.playerSkill.prepareQCKK = !player.playerSkill.prepareQCKK;
                     mobs = new ArrayList<>();
-                    if (plTarget != null) {
+                    if (plTarget != null && player.zone != null && player.zone.mobs != null) {
                         playerAttackPlayer(player, plTarget, false);
                         for (Mob mob : player.zone.mobs) {
                             if (!mob.isDie()
@@ -633,7 +622,7 @@ public class SkillService {
                             }
                         }
                     }
-                    if (mobTarget != null) {
+                    if (mobTarget != null && player.zone != null && player.zone.mobs != null) {
                         playerAttackMob(player, mobTarget, false, true);
                         for (Mob mob : player.zone.mobs) {
                             if (!mob.equals(mobTarget) && !mob.isDie()
@@ -660,7 +649,6 @@ public class SkillService {
                     }
                     if (mobTarget != null) {
                         playerAttackMob(player, mobTarget, false, true);
-//                        mobTarget.attackMob(player, false, true);
                     }
                     affterUseSkill(player, player.playerSkill.skillSelect.template.id);
                 }
@@ -681,7 +669,7 @@ public class SkillService {
                 break;
             case Skill.DICH_CHUYEN_TUC_THOI:
                 int timeChoangDCTT = SkillUtil.getTimeDCTT(player.playerSkill.skillSelect.point);
-                if (plTarget != null) {
+                if (plTarget != null && plTarget.location != null) {
                     Service.getInstance().setPos(player, plTarget.location.x, plTarget.location.y);
                     playerAttackPlayer(player, plTarget, miss);
                     EffectSkillService.gI().setBlindDCTT(plTarget, System.currentTimeMillis(), timeChoangDCTT);
@@ -689,9 +677,8 @@ public class SkillService {
                     PlayerService.gI().sendInfoHpMpMoney(plTarget);
                     ItemTimeService.gI().sendItemTime(plTarget, 3779, timeChoangDCTT / 1000);
                 }
-                if (mobTarget != null) {
+                if (mobTarget != null && mobTarget.location != null) {
                     Service.getInstance().setPos(player, mobTarget.location.x, mobTarget.location.y);
-//                    mobTarget.attackMob(player, false, false);
                     playerAttackMob(player, mobTarget, false, false);
                     mobTarget.effectSkill.setStartBlindDCTT(System.currentTimeMillis(), timeChoangDCTT);
                     EffectSkillService.gI().sendEffectMob(player, mobTarget, EffectSkillService.TURN_ON_EFFECT, EffectSkillService.BLIND_EFFECT);
@@ -730,6 +717,7 @@ public class SkillService {
                 affterUseSkill(player, player.playerSkill.skillSelect.template.id);
                 if (plTarget != null
                         && plTarget.isBoss
+                        && player.zone != null && player.zone.map != null
                         && MapService.gI().isMapHuyDiet(player.zone.map.mapId)
                         && Util.isTrue(40, 100)) {
                     EffectSkillService.gI().removeUseTroi(player);
@@ -738,6 +726,7 @@ public class SkillService {
                 }
                 if (plTarget != null
                         && plTarget.isBoss
+                        && player.zone != null && player.zone.map != null
                         && MapService.gI().isMap1sao(player.zone.map.mapId)
                         && Util.isTrue(99, 100)) {
                     EffectSkillService.gI().removeUseTroi(player);
@@ -746,14 +735,14 @@ public class SkillService {
                 }
                 break;
         }
-        if (!player.isBoss) {
+        if (!player.isBoss && player.effectSkin != null) {
             player.effectSkin.lastTimeAttack = System.currentTimeMillis();
         }
-        } catch (Exception e) {
-            e.getStackTrace();
-            System.err.println("  Loi Skillattack");
-        }
+    } catch (Exception e) {
+        e.printStackTrace();
+        System.err.println("Loi Skillattack (" + player.name + "): " + e);
     }
+}
 
     private void useSkillAlone(Player player) {
         try {

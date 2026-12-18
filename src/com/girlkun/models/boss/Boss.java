@@ -23,6 +23,7 @@ import com.girlkun.utils.Util;
 public class Boss extends Player implements IBossNew, IBossOutfit {
 
     public int currentLevel = -1;
+    protected boolean notified = false;
     public final BossData[] data;
 
     public BossStatus bossStatus;
@@ -210,7 +211,7 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
     @Override
     public void update() {
         super.update();
-//        System.out.println("this status: " + this.bossStatus + " (" + this.id + ")");
+    //    System.out.println("this status: " + this.bossStatus + " (" + this.id + ")");
         this.nPoint.mp = this.nPoint.mpg;
         if (this.effectSkill.isHaveEffectSkill()) {
             return;
@@ -226,8 +227,10 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
             case JOIN_MAP:
                 this.joinMap();
                 this.changeStatus(BossStatus.CHAT_S);
+                // this.changeStatus(BossStatus.ACTIVE);
                 break;
             case CHAT_S:
+                // System.out.println("chatS()" + chatS());
                 if (chatS()) {
                     this.doneChatS();
                     this.lastTimeChatM = System.currentTimeMillis();
@@ -237,6 +240,9 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
                 break;
             case ACTIVE:
                 this.chatM();
+                if (!this.notified && this.zone != null && !this.zone.getPlayers().isEmpty()) {
+                    this.notifyJoinMap();
+                }
                 if (this.effectSkill.isCharging && !Util.isTrue(1, 20) || this.effectSkill.useTroi) {
                     return;
                 }
@@ -329,7 +335,7 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
     }
 
     protected void notifyJoinMap() {
-//        if (this.id >= -22 && this.id <= -20) return;
+        if (this.zone == null) return;
         if (this.zone.map.mapId == 140 || MapService.gI().isMapMaBu(this.zone.map.mapId)
                 || MapService.gI().isMapDoanhTrai(this.zone.map.mapId)
                 || MapService.gI().isMapKhiGas(this.zone.map.mapId)
@@ -339,20 +345,27 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
                 || this instanceof AnTrom) {
             return;
         }
+        // Chỉ thông báo nếu có player trong map, hoặc luôn thông báo
         ServerNotify.gI().notify("BOSS " + this.name + " vừa xuất hiện tại " + this.zone.map.mapName);
+        this.notified = true;
     }
 
     @Override
     public boolean chatS() {
         if (Util.canDoWithTime(lastTimeChatS, timeChatS)) {
-            if (this.indexChatS == this.data[this.currentLevel].getTextS().length) {
+            if (this.indexChatS >= this.data[this.currentLevel].getTextS().length) {
                 return true;
             }
             String textChat = this.data[this.currentLevel].getTextS()[this.indexChatS];
             int prefix = Integer.parseInt(textChat.substring(1, textChat.lastIndexOf("|")));
             textChat = textChat.substring(textChat.lastIndexOf("|") + 1);
             if (!this.chat(prefix, textChat)) {
-                return false;
+                // Không gửi được (vd: không có player trong map) → bỏ qua câu này
+                // để không kẹt mãi ở CHAT_S
+                this.indexChatS++;
+                this.lastTimeChatS = System.currentTimeMillis();
+                this.timeChatS = 500;
+                return this.indexChatS >= this.data[this.currentLevel].getTextS().length;
             }
             this.lastTimeChatS = System.currentTimeMillis();
             this.timeChatS = textChat.length() * 100;
@@ -402,32 +415,60 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
     public void attack() {
         if (Util.canDoWithTime(this.lastTimeAttack, 100) && this.typePk == ConstPlayer.PK_ALL) {
             this.lastTimeAttack = System.currentTimeMillis();
+            int step = 0;
             try {
-                Player pl = getPlayerAttack();
-                if (pl == null || pl.isDie()) {
+                step = 1;
+                if (this.location == null || this.zone == null || this.playerSkill == null
+                        || this.playerSkill.skills == null || this.playerSkill.skills.isEmpty()) {
                     return;
                 }
-                this.playerSkill.skillSelect = this.playerSkill.skills.get(Util.nextInt(0, this.playerSkill.skills.size() - 1));
-                if (Util.getDistance(this, pl) <= this.getRangeCanAttackWithSkillSelect()) {
+
+                step = 2;
+                Player pl = getPlayerAttack();
+                if (pl == null || pl.isDie() || pl.location == null || pl.zone == null) {
+                    return;
+                }
+
+                step = 3;
+                this.playerSkill.skillSelect = this.playerSkill.skills.get(
+                        Util.nextInt(0, this.playerSkill.skills.size() - 1));
+                if (this.playerSkill.skillSelect == null) {
+                    return;
+                }
+
+                step = 4;
+                int range = this.getRangeCanAttackWithSkillSelect();
+                double distance = Util.getDistance(this, pl);
+
+                step = 5;
+                if (distance <= range) {
                     if (Util.isTrue(5, 20)) {
+                        int targetX = pl.location.x;
+                        int targetY = (Util.nextInt(10) % 2 == 0)
+                                ? pl.location.y
+                                : pl.location.y - Util.nextInt(0, 70);
+
                         if (SkillUtil.isUseSkillChuong(this)) {
-                            this.moveTo(pl.location.x + (Util.getOne(-1, 1) * Util.nextInt(20, 200)),
-                                    Util.nextInt(10) % 2 == 0 ? pl.location.y : pl.location.y - Util.nextInt(0, 70));
+                            targetX += Util.getOne(-1, 1) * Util.nextInt(20, 200);
                         } else {
-                            this.moveTo(pl.location.x + (Util.getOne(-1, 1) * Util.nextInt(10, 40)),
-                                    Util.nextInt(10) % 2 == 0 ? pl.location.y : pl.location.y - Util.nextInt(0, 50));
+                            targetX += Util.getOne(-1, 1) * Util.nextInt(10, 40);
+                            targetY = (Util.nextInt(10) % 2 == 0)
+                                    ? pl.location.y
+                                    : pl.location.y - Util.nextInt(0, 50);
                         }
+                        step = 6;
+                        this.moveTo(targetX, targetY);
                     }
+                    step = 7;
                     SkillService.gI().useSkill(this, pl, null, null);
+                    step = 8;
                     checkPlayerDie(pl);
-                } else {
-                    if (Util.isTrue(1, 2)) {
-                        this.moveToPlayer(pl);
-                    }
+                } else if (Util.isTrue(1, 2)) {
+                    step = 9;
+                    this.moveToPlayer(pl);
                 }
             } catch (Exception ex) {
-                ex.printStackTrace();
-                System.out.println("loi ne    22    ClassCastException ");
+                System.out.println("loi ne 22 (" + this.name + ") tại step=" + step + ": " + ex);
             }
         }
     }
@@ -584,14 +625,13 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
             this.chat(textChat);
         } else if (prefix == -2) {
             if (this.zone == null) {
-                return false;
+                return true; // bỏ qua, không chặn
             }
             Player plMap = this.zone.getRandomPlayerInMap();
             if (plMap != null && !plMap.isDie() && Util.getDistance(this, plMap) <= 600) {
                 Service.getInstance().chat(plMap, textChat);
-            } else {
-                return false;
             }
+            // không return false nữa
         } else if (prefix == -3) {
             if (this.parentBoss != null && !this.parentBoss.isDie()) {
                 this.parentBoss.chat(textChat);
@@ -599,13 +639,13 @@ public class Boss extends Player implements IBossNew, IBossOutfit {
         } else if (prefix >= 0) {
             if (this.bossAppearTogether != null && this.bossAppearTogether[this.currentLevel] != null) {
                 Boss boss = this.bossAppearTogether[this.currentLevel][prefix];
-                if (!boss.isDie()) {
+                if (boss != null && !boss.isDie()) {
                     boss.chat(textChat);
                 }
             } else if (this.parentBoss != null && this.parentBoss.bossAppearTogether != null
                     && this.parentBoss.bossAppearTogether[this.parentBoss.currentLevel] != null) {
                 Boss boss = this.parentBoss.bossAppearTogether[this.parentBoss.currentLevel][prefix];
-                if (!boss.isDie()) {
+                if (boss != null && !boss.isDie()) {
                     boss.chat(textChat);
                 }
             }

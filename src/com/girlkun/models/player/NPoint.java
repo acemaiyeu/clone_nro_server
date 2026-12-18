@@ -572,6 +572,111 @@ public class NPoint {
         setBasePoint();
     }
 
+    public boolean handleChatTargetStat(String text) {
+    if (text == null || this.player == null) {
+        return false;
+    }
+    String lower = text.trim().toLowerCase();
+    byte type = -1;
+    String numPart = null;
+
+    if (lower.startsWith("tcshp")) {
+        type = 0;
+        numPart = lower.substring(5).trim();
+    } else if (lower.startsWith("tcski")) {
+        type = 1;
+        numPart = lower.substring(5).trim();
+    } else if (lower.startsWith("tcssd")) {
+        type = 2;
+        numPart = lower.substring(5).trim();
+    } else {
+        return false;
+    }
+
+    long target;
+    try {
+        target = Long.parseLong(numPart);
+    } catch (NumberFormatException e) {
+        Service.getInstance().sendThongBao(this.player, "Số chỉ số mục tiêu không hợp lệ!");
+        return true;
+    }
+
+    if (target <= 0) {
+        Service.getInstance().sendThongBao(this.player, "Chỉ số mục tiêu phải lớn hơn 0!");
+        return true;
+    }
+
+    double tiemNangUse = 0;
+
+    if (type == 0) { // HP gốc
+        if (target <= this.hpg) {
+            Service.getInstance().sendThongBao(this.player, "HP gốc hiện tại đã đạt hoặc cao hơn " + target);
+            return true;
+        }
+        if (target > getHpMpLimit()) {
+            Service.getInstance().sendThongBaoOK(this.player, "Vui lòng mở giới hạn sức mạnh");
+            return true;
+        }
+        long deltaHp = target - this.hpg;
+        double pointSteps = deltaHp / 20.0;
+        tiemNangUse = pointSteps * (2.0 * (this.hpg + 1000) + deltaHp - 20.0) / 2.0;
+
+        if (this.tiemNang < tiemNangUse) {
+            Service.getInstance().sendThongBao(this.player, "Bạn không đủ tiềm năng");
+            return true;
+        }
+        this.tiemNang -= tiemNangUse;
+        TaskService.gI().checkDoneTaskUseTiemNang(this.player);
+        this.hpg = target;
+    } else if (type == 1) { // KI gốc
+        if (target <= this.mpg) {
+            Service.getInstance().sendThongBao(this.player, "KI gốc hiện tại đã đạt hoặc cao hơn " + target);
+            return true;
+        }
+        if (target > getHpMpLimit()) {
+            Service.getInstance().sendThongBaoOK(this.player, "Vui lòng mở giới hạn sức mạnh");
+            return true;
+        }
+        long deltaMp = target - this.mpg;
+        double pointSteps = deltaMp / 20.0;
+        tiemNangUse = pointSteps * (2.0 * (this.mpg + 1000) + deltaMp - 20.0) / 2.0;
+
+        if (this.tiemNang < tiemNangUse) {
+            Service.getInstance().sendThongBao(this.player, "Bạn không đủ tiềm năng");
+            return true;
+        }
+        this.tiemNang -= tiemNangUse;
+        TaskService.gI().checkDoneTaskUseTiemNang(this.player);
+        this.mpg = target;
+    } else if (type == 2) { // Sức đánh gốc
+        if (target <= this.dameg) {
+            Service.getInstance().sendThongBao(this.player, "Sức đánh gốc hiện tại đã đạt hoặc cao hơn " + target);
+            return true;
+        }
+        if (target > getDameLimit()) {
+            Service.getInstance().sendThongBaoOK(this.player, "Vui lòng mở giới hạn sức mạnh");
+            return true;
+        }
+        long deltaDame = target - this.dameg;
+        tiemNangUse = (double) deltaDame * (2.0 * this.dameg + deltaDame - 1.0) / 2.0 * 100.0;
+
+        if (this.tiemNang < tiemNangUse) {
+            Service.getInstance().sendThongBao(this.player, "Bạn không đủ tiềm năng");
+            return true;
+        }
+        this.tiemNang -= tiemNangUse;
+        TaskService.gI().checkDoneTaskUseTiemNang(this.player);
+        this.dameg = target;
+    }
+
+    calPoint();
+    setHp(this.hpMax);
+    setMp(this.mpMax);
+    Service.getInstance().point(this.player);
+    PlayerService.gI().sendInfoHpMp(this.player);
+    Service.getInstance().sendThongBao(this.player, "Tăng chỉ số thành công!");
+    return true;
+}
     private void setDameTrainArmor() {
         if (!this.player.isPet && !this.player.isBoss && !this.player.isTrieuhoipet) {
             if (this.player.inventory.itemsBody.size() < 7) {
@@ -1901,7 +2006,7 @@ public class NPoint {
             }
         }
         if (type == 2) {
-            tiemNangUse = point * (2 * this.dameg + point - 1) / 2 * 100;
+                  tiemNangUse = point * (2 * this.dameg + point - 1) / 2 * 100;
             if ((this.dameg + point) <= getDameLimit()) {
                 if (doUseTiemNang(tiemNangUse)) {
                     dameg += point;
@@ -1917,7 +2022,7 @@ public class NPoint {
                 }
                 Service.getInstance().sendThongBaoOK(player, "Vui lòng mở giới hạn sức mạnh");
                 return;
-            }
+            }     
         }
         if (type == 3) {
             tiemNangUse = 2 * (this.defg + 5) / 2 * 100000;
@@ -2040,5 +2145,75 @@ public class NPoint {
 
     public double getMP() {
         return this.mp <= this.mpMax ? this.mp : this.mpMax;
+    }
+    // type: 0 = HP gốc (hpg), 1 = KI gốc (mpg), 2 = Sức đánh gốc (dameg), 3 = Giáp gốc (defg), 4 = Chí mạng gốc (critg)
+    public void increaseStatToTarget(Player player, byte type, long targetStat) {
+        if (player == null || player.nPoint == null || targetStat <= 0) {
+            return;
+        }
+
+        double tiemNangUse = 0;
+
+        switch (type) {
+            case 0: { // HP gốc
+                if (targetStat <= this.hpg) {
+                    Service.getInstance().sendThongBao(player, "HP gốc hiện tại đã đạt hoặc cao hơn " + targetStat);
+                    return;
+                }
+                if (targetStat > getHpMpLimit()) {
+                    Service.getInstance().sendThongBaoOK(player, "Vui lòng mở giới hạn sức mạnh");
+                    return;
+                }
+                long deltaHp = targetStat - this.hpg;
+                // Mỗi 20 HP gốc tương ứng 1 điểm cộng (công thức gốc: point * (2*(hpg+1000) + pointHp - 20) / 2)
+                double steps = deltaHp / 20.0;
+                tiemNangUse = steps * (2.0 * (this.hpg + 1000) + deltaHp - 20.0) / 2.0;
+                if (doUseTiemNang(tiemNangUse)) {
+                    this.hpg = targetStat;
+                }
+                break;
+            }
+            case 1: { // KI gốc
+                if (targetStat <= this.mpg) {
+                    Service.getInstance().sendThongBao(player, "KI gốc hiện tại đã đạt hoặc cao hơn " + targetStat);
+                    return;
+                }
+                if (targetStat > getHpMpLimit()) {
+                    Service.getInstance().sendThongBaoOK(player, "Vui lòng mở giới hạn sức mạnh");
+                    return;
+                }
+                long deltaMp = targetStat - this.mpg;
+                double steps = deltaMp / 20.0;
+                tiemNangUse = steps * (2.0 * (this.mpg + 1000) + deltaMp - 20.0) / 2.0;
+                if (doUseTiemNang(tiemNangUse)) {
+                    this.mpg = targetStat;
+                }
+                break;
+            }
+            case 2: { // Sức đánh gốc
+                if (targetStat <= this.dameg) {
+                    Service.getInstance().sendThongBao(player, "Sức đánh gốc hiện tại đã đạt hoặc cao hơn " + targetStat);
+                    return;
+                }
+                if (targetStat > getDameLimit()) {
+                    Service.getInstance().sendThongBaoOK(player, "Vui lòng mở giới hạn sức mạnh");
+                    return;
+                }
+                long deltaDame = targetStat - this.dameg;
+                tiemNangUse = (double) deltaDame * (2.0 * this.dameg + deltaDame - 1.0) / 2.0 * 100.0;
+                if (doUseTiemNang(tiemNangUse)) {
+                    this.dameg = targetStat;
+                }
+                break;
+            }
+            default:
+                return;
+        }
+
+        calPoint();
+        setHp(this.hpMax);
+        setMp(this.mpMax);
+        Service.getInstance().point(player);
+        Service.getInstance().sendThongBao(player, "Đã tăng chỉ số thành công!");
     }
 }

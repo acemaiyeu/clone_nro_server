@@ -513,6 +513,11 @@ public class TaskService {
     //kiểm tra hoàn thành nhiệm vụ khi giết được quái
     public void checkDoneTaskKillMob(Player player, Mob mob) {
         if (player != null && player.isPl() && player.zone != null) {
+            System.out.println("DEBUG TASK_1_0 -> pl=" + player.name
+        + ", taskId=" + player.playerTask.taskMain.id
+        + ", index=" + player.playerTask.taskMain.index
+        + ", const1_0=" + ConstTask.TASK_1_0
+        + ", calc=" + ((player.playerTask.taskMain.id << 10) + (player.playerTask.taskMain.index << 1)));
             switch (mob.tempId) {
                 case ConstMob.MOC_NHAN:
                     doneTask(player, ConstTask.TASK_1_0);
@@ -1217,11 +1222,22 @@ public class TaskService {
 
     // vd: pem đc 1 mộc nhân -> +1 mộc nhân vào nv hiện tại
     private void addDoneSubTask(Player player, int numDone) {
-        player.playerTask.taskMain.subTasks.get(player.playerTask.taskMain.index).count += numDone;
-        if (player.playerTask.taskMain.subTasks.get(player.playerTask.taskMain.index).count
-                >= player.playerTask.taskMain.subTasks.get(player.playerTask.taskMain.index).maxCount) {
+        if (player == null || player.playerTask == null || player.playerTask.taskMain == null) {
+            return;
+        }
+        List<SubTaskMain> subTasks = player.playerTask.taskMain.subTasks;
+        int idx = player.playerTask.taskMain.index;
+        if (subTasks == null || subTasks.isEmpty() || idx < 0 || idx >= subTasks.size()) {
+            return;
+        }
+        SubTaskMain currentSub = subTasks.get(idx);
+        if (currentSub == null) {
+            return;
+        }
+        currentSub.count += numDone;
+        if (currentSub.count >= currentSub.maxCount) {
             player.playerTask.taskMain.index++;
-            if (player.playerTask.taskMain.index >= player.playerTask.taskMain.subTasks.size()) {
+            if (player.playerTask.taskMain.index >= subTasks.size()) {
                 this.sendNextTaskMain(player);
             } else {
                 this.sendNextSubTask(player);
@@ -1230,7 +1246,6 @@ public class TaskService {
             this.sendUpdateCountSubTask(player);
         }
     }
-
     private int transformMapId(Player player, int id) {
         if (id == ConstTask.MAP_NHA) {
             return (short) (player.gender + 21);
@@ -1341,9 +1356,13 @@ public class TaskService {
     }
 
     private boolean isCurrentTask(Player player, int idTaskCustom) {
-        return idTaskCustom == (player.playerTask.taskMain.id << 10) + player.playerTask.taskMain.index << 1;
-    }
-
+            if (player == null || player.playerTask == null || player.playerTask.taskMain == null) {
+                return false;
+            }
+            int id = player.playerTask.taskMain.id;
+            int index = player.playerTask.taskMain.index;
+            return idTaskCustom == ((id << 10) + index << 1);
+        }
     public int getIdTask(Player player) {
         if (player.isPet || player.isTrieuhoipet || player.isBoss || player.playerTask == null || player.playerTask.taskMain == null) {
             return -1;

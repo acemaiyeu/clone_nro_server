@@ -536,7 +536,7 @@ public class BossesData {
                 "|-1|Lại thêm một tên ngốc nữa chán sống!"
             }, //text chat 2
             new String[]{"|-2|Khốn kiếp, Pic.. hắn bị Cell hấp thu rồi!!"}, //text chat 3
-            REST_15_M
+            REST_1_S
     );
 
     public static final BossData XEN_BO_HUNG_2 = new BossData(
@@ -637,7 +637,7 @@ public class BossesData {
                 "|-1|Nếu không còn ai tham dự trò chơi của Cell,.. thì toàn bộ cư dân trái đất sẽ bị tiêu diệt!"
             }, //text chat 2
             new String[]{"|-1|Hô hô hô, đây sẽ là kết thúc của lũ ngu ngốc các ngươi!! Ta sẽ chết nhưng sẽ kéo theo cái hành tinh này luôn"}, //text chat 3
-            REST_30_M
+            REST_1_S
     );
 
     public static final BossData SIEU_BO_HUNG_2 = new BossData(
@@ -713,7 +713,7 @@ public class BossesData {
                 "|-1|Ta không tin...",
                 "|-1|Ta là bấ...",}, //text chat 3
             //            TypeAppear.ANOTHER_LEVEL
-            REST_15_M
+            REST_1_S
     );
     //**************************************************************************Boss doanh trại
     
@@ -744,7 +744,7 @@ public class BossesData {
                 "|-1|Nói cho mày biết,tao là em trai của Nhật Thần",
             }, //text chat 2
             new String[]{"|-2|Đêm qua em đẹp lắm!"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     public static final BossData BOSSMOON1 = new BossData(
             "Nhật Thần",
@@ -772,7 +772,7 @@ public class BossesData {
                 "|-1|Nói cho mày biết,tao là anh trai của Nguyệt Thần",
             }, //text chat 2
             new String[]{"|-2|Đêm qua em đẹp lắm!"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     //**************************************************************************
     public static final BossData COOLER_GOLD = new BossData(
@@ -802,7 +802,7 @@ public class BossesData {
                 "|-1|trạng thái Goldend Meta Cooler sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Đêm qua em đẹp lắm!"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
 
     public static final BossData CUMBER = new BossData(
@@ -828,7 +828,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     //**************************************************************************
     public static final BossData XEN_CON = new BossData(
@@ -874,7 +874,7 @@ public class BossesData {
             new String[]{"|-1|Xin hãy tha cho ta !",
                 "|-1|Ta sẽ cho ngươi nửa số hành tinh ta đang giữ!",
                 "|-1|Đừng màaa!"}, //text chat 3
-            REST_15_M, //second rest
+            REST_1_S, //second rest
             new int[]{BossID.FIDE_ROBOT}
     );
 
@@ -1021,7 +1021,7 @@ public class BossesData {
                 "|-1|Được thôi, nếu muốn chết đến vậy, ta rất vui lòng!!"
             }, //text chat 2
             new String[]{"|-1|Biến hình! Super Sayan Rose"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     //**************************************************************************
     public static final BossData BLACK_GOKU = new BossData(
@@ -1046,7 +1046,7 @@ public class BossesData {
                 "|-1|Được thôi, nếu muốn chết đến vậy, ta rất vui lòng!!"
             }, //text chat 2
             new String[]{"|-1|Biến hình! Super Black Goku"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     public static final BossData SP_BL = new BossData(
             "Super Black Goku", //name
@@ -1075,7 +1075,7 @@ public class BossesData {
                 "|-1|Được thôi, nếu muốn chết đến vậy, ta rất vui lòng!!"
             }, //text chat 2
             new String[]{"|-1|Biến hình! Super Sayan Rose"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
     
     public static final BossData SUPER_BLACK_GOKU = new BossData(
@@ -1101,7 +1101,7 @@ public class BossesData {
 
             new String[]{"|-1|Chúng ta sẽ gặp lại nhau sớm thôi",
                 "|-2|Ngươi nói gì chứ?"}, //text chat 3
-            REST_30_M //type appear
+            REST_1_S //type appear
     );
     
     
@@ -1194,7 +1194,7 @@ public class BossesData {
 
             new String[]{"|-1|Hẹn gặp lại",
                 "|-2|Không tiễn"}, //text chat 3
-            REST_15_M, //second rest
+            REST_1_S, //second rest
             new int[]{BossID.BOSS_NRO1S1}
     );
 
@@ -1296,7 +1296,7 @@ public class BossesData {
                 "|-2|Phải cố hết sức thôi"
             }, //text chat 2
             new String[]{"|-2|Mau nghỉ ngơi nào chú Goku"}, //text chat 3
-            REST_15_M //second rest
+            REST_1_S //second rest
     );
 
     //************************************************************************** Boss nrd
@@ -1320,7 +1320,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
     );
     public static final BossData Rong_2Sao = new BossData(
             "Rồng Haze 2 Sao", //name
@@ -1342,7 +1342,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
 
     );
     public static final BossData Rong_3Sao = new BossData(
@@ -1366,7 +1366,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
 
     );
     public static final BossData Rong_4Sao = new BossData(
@@ -1390,7 +1390,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
     );
     public static final BossData Rong_5Sao = new BossData(
             "Rồng Rage 5 Sao", //name
@@ -1411,7 +1411,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
     );
     public static final BossData Rong_6Sao = new BossData(
             "Rồng Oceanus 6 Sao", //name
@@ -1433,7 +1433,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
     );
     public static final BossData Rong_7Sao = new BossData(
             "Rồng Naturon 7 Sao", //name
@@ -1454,7 +1454,7 @@ public class BossesData {
                 "|-1|trạng thái Tà Ác sẽ thiêu rụi mày"
             }, //text chat 2
             new String[]{"|-2|Tên đó mạnh thật!"}, //text chat 3
-            REST_24_H //second rest
+            REST_1_S //second rest
     );
     //**************************************************************************Team Mabu 12h
     public static final BossData MABU_12H = new BossData(
@@ -1575,7 +1575,7 @@ public class BossesData {
                 "|-1|Không có ai đủ mạnh để đấu với ta sao?",
                 "|-1|Ta sẽ cho ngươi cái nịt!",}, //text chat 2
             new String[]{"|-1|Biến hình !!!!!!!!!!!!"}, //text chat 3
-            REST_15_M
+            REST_1_S
     );
     public static final BossData COOLER_2 = new BossData(
             "Cooler 2", //name
@@ -1614,7 +1614,7 @@ public class BossesData {
                 new String[]{"|-1|Ta đang giữ trứng Mabu đây"}, //text chat 1
                 new String[]{"|-1|Nhóc con. Giỏi thì lấy mạng ta này"}, //text chat 2
                 new String[]{"|-1|Giết ta sẽ nhận được trứng Mabu. Giỏi thì đến đây"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
    
     );
     public static final BossData BROLSP1 = new BossData(
@@ -1633,7 +1633,7 @@ public class BossesData {
                 new String[]{"|-1|Ta đang giữ trứng Mabu đây"}, //text chat 1
                 new String[]{"|-1|Nhóc con. Giỏi thì lấy mạng ta này"}, //text chat 2
                 new String[]{"|-1|Giết ta sẽ nhận được trứng Mabu. Giỏi thì đến đây"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
    
     );
     public static final BossData BROLSP2 = new BossData(
@@ -1652,7 +1652,7 @@ public class BossesData {
                 new String[]{"|-1|Ta đang giữ trứng Mabu đây"}, //text chat 1
                 new String[]{"|-1|Nhóc con. Giỏi thì lấy mạng ta này"}, //text chat 2
                 new String[]{"|-1|Giết ta sẽ nhận được trứng Mabu. Giỏi thì đến đây"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
    
     );
     public static final BossData BROLY = new BossData(
@@ -1673,7 +1673,7 @@ public class BossesData {
                 "|-1|Ha ha ha! Muốn Đệ tử Mabu thì đánh ta đi!!"
             }, //text chat 2
             new String[]{"|-2|Đẹp trai nó phải thế"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
     );
     public static final BossData BROLYA = new BossData(
             "Broly", //name
@@ -1693,7 +1693,7 @@ public class BossesData {
                 "|-1|Ha ha ha! Muốn Đệ tử Mabu thì đánh ta đi!!"
             }, //text chat 2
             new String[]{"|-2|Đẹp trai nó phải thế"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
     );
     
     public static final BossData BROLYB = new BossData(
@@ -1714,7 +1714,7 @@ public class BossesData {
                 "|-1|Ha ha ha! Muốn Đệ tử Mabu thì đánh ta đi!!"
             }, //text chat 2
             new String[]{"|-2|Đẹp trai nó phải thế"}, //text chat 3
-            REST_5_M //second rest
+            REST_30_M //second rest
     );
     
     public static final BossData BOSS_DETU_BERUS = new BossData(
@@ -1736,46 +1736,46 @@ public class BossesData {
                 "|-1|Không có ai đủ mạnh để đấu với ta sao?",
                 "|-1|Mấy con gà, chơi Đệ Mabu trước đi",}, //text chat 2
             new String[]{"|-1|Đen lắm em trai !"}, //text chat 3
-            REST_15_M
+            REST_1_S
     );   
-//    public static final BossData BOSS_THOTRANG = new BossData(
-//            "Thỏ Trắng", //name
-//            ConstPlayer.TRAI_DAT, //gender
-//            new short[]{885, 886, 887, 127, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
-//            100000, //dame
-//            new double[]{2000}, //hp
-//            new int[]{5}, //map join
-//            new int[][]{
-//                {Skill.THAI_DUONG_HA_SAN, 7, 40000},
-//                {Skill.LIEN_HOAN, 7, 300},},//skill//skill
-//            new String[]{}, //text chat 1
-//            new String[]{"|-1| Tết Trung thu rước đèn đi chơi",
-//                "|-1|Tèn tén ten",
-//                "|-1|Bánh Trung Thu thơm phức khắp nơi",
-//                "|-1|Tưởng thế nào!!",}, //text chat 2
-//            new String[]{"|-1|Mấy thằng nhóc !"}, //text chat 3
-//            REST_5_M
-//    );
-//    public static final BossData BOSS_CHIENTHAN = new BossData(
-//            "YAZOROBE", //name
-//            ConstPlayer.TRAI_DAT, //gender
-//            new short[]{1387, 1388, 1389, -1, 22, -1}, //outfit {head, body, leg, bag, aura, eff}
-//            4000000, //dame
-//            new double[]{1200000000000L}, //hp
-//            new int[]{172}, //map join
-//            new int[][]{
-//                {Skill.KAMEJOKO, 1, 400},
-//                {Skill.DICH_CHUYEN_TUC_THOI, 7, 6000},
-//                {Skill.THAI_DUONG_HA_SAN, 7, 5000},
-//                {Skill.LIEN_HOAN, 2, 300},},//skill//skill
-//            new String[]{}, //text chat 1
-//            new String[]{"|-1|Các ngươi thật là yếu ớt",
-//                "|-1|Ta đang nắm giữ các Nguyên liệu Đột phá Chiến Thần",
-//                "|-1|Không có ai đủ mạnh để đấu với ta sao?",
-//                "|-1|Lũ người phàm yếu ớt",}, //text chat 2
-//            new String[]{"|-1|Tiên Môn không phải nơi dành cho bọn phế vật !"}, //text chat 3
-//            REST_30_M
-//    );
+   public static final BossData BOSS_THOTRANG = new BossData(
+           "Thỏ Trắng", //name
+           ConstPlayer.TRAI_DAT, //gender
+           new short[]{885, 886, 887, 127, -1, -1}, //outfit {head, body, leg, bag, aura, eff}
+           100000, //dame
+           new double[]{2000}, //hp
+           new int[]{5}, //map join
+           new int[][]{
+               {Skill.THAI_DUONG_HA_SAN, 7, 40000},
+               {Skill.LIEN_HOAN, 7, 300},},//skill//skill
+           new String[]{}, //text chat 1
+           new String[]{"|-1| Tết Trung thu rước đèn đi chơi",
+               "|-1|Tèn tén ten",
+               "|-1|Bánh Trung Thu thơm phức khắp nơi",
+               "|-1|Tưởng thế nào!!",}, //text chat 2
+           new String[]{"|-1|Mấy thằng nhóc !"}, //text chat 3
+           REST_1_S
+   );
+   public static final BossData BOSS_CHIENTHAN = new BossData(
+           "YAZOROBE", //name
+           ConstPlayer.TRAI_DAT, //gender
+           new short[]{1387, 1388, 1389, -1, 22, -1}, //outfit {head, body, leg, bag, aura, eff}
+           4000000, //dame
+           new double[]{1200000000000L}, //hp
+           new int[]{172}, //map join
+           new int[][]{
+               {Skill.KAMEJOKO, 1, 400},
+               {Skill.DICH_CHUYEN_TUC_THOI, 7, 6000},
+               {Skill.THAI_DUONG_HA_SAN, 7, 5000},
+               {Skill.LIEN_HOAN, 2, 300},},//skill//skill
+           new String[]{}, //text chat 1
+           new String[]{"|-1|Các ngươi thật là yếu ớt",
+               "|-1|Ta đang nắm giữ các Nguyên liệu Đột phá Chiến Thần",
+               "|-1|Không có ai đủ mạnh để đấu với ta sao?",
+               "|-1|Lũ người phàm yếu ớt",}, //text chat 2
+           new String[]{"|-1|Tiên Môn không phải nơi dành cho bọn phế vật !"}, //text chat 3
+           REST_1_S
+   );
     public static final BossData BOSS_DETU_BL = new BossData(
             "SP Broly Huyền Thoại", //name
             ConstPlayer.TRAI_DAT, //gender

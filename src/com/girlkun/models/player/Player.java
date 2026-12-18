@@ -143,6 +143,7 @@ public class Player {
     public Taixiu taixiu;
     public PlayerSkill playerSkill;
     public CombineNew combineNew;
+    public int countCombine = 1;
     public IDMark iDMark;
     public Charms charms;
     public EffectSkin effectSkin;

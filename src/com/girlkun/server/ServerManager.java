@@ -80,7 +80,7 @@ public class ServerManager {
         long delay = 500;
         delaylogin = System.currentTimeMillis();
         isRunning = true;
-        JFrame frame = new JFrame("Ngọc rồng Tabi");
+        JFrame frame = new JFrame("Ngọc rồng Almo");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ImageIcon icon = new ImageIcon("C:\\Users\\vt220\\Desktop\\CBRO Potara\\data\\girlkun\\icon\\icon.png");
         frame.setIconImage(icon.getImage());
@@ -108,28 +108,38 @@ public class ServerManager {
         new Thread(TopService.gI() , "Thread TOP").start();
 
         new Thread(() -> {
+            System.out.println("Check running " + isRunning);
             while (isRunning) {
                 try {
                     long start = System.currentTimeMillis();
+
+                    // Nhiệm vụ 1: update các manager (mỗi ~500ms)
                     MartialCongressManager.gI().update();
                     ShopKyGuiManager.gI().save();
+
                     long timeUpdate = System.currentTimeMillis() - start;
                     if (timeUpdate < delay) {
                         Thread.sleep(delay - timeUpdate);
                     }
                 } catch (Exception e) {
-                    System.out.println("qwert");
+                    System.out.println("Lỗi update manager: " + e.getMessage());
+                }
+
+                try {
+                    // Nhiệm vụ 2: load boss — CHỈ KHI CÓ PLAYER ONLINE
+                    Thread.sleep(1000);
+                    if (Client.gI().getPlayers().size() > 0) {
+                        BossManager.gI().loadBoss();
+                        Manager.MAPS.forEach(com.girlkun.models.map.Map::initBoss);
+                    }
+                } catch (InterruptedException ex) {
+                    System.out.println("Thread bị interrupt, thoát");
+                    break;  // bỏ if (1 == 1) đi, chỉ break khi thực sự interrupt
+                } catch (Exception ex) {
+                    System.out.println("Lỗi load boss: " + ex.getMessage());
                 }
             }
         }, "Update dai hoi vo thuat").start();
-        try {
-            Thread.sleep(1000);
-            BossManager.gI().loadBoss();
-            Manager.MAPS.forEach(com.girlkun.models.map.Map::initBoss);
-        } catch (InterruptedException ex) {
-            java.util.logging.Logger.getLogger(BossManager.class.getName()).log(Level.SEVERE, null, ex);
-        }
-
     }
 
     private void act() throws Exception {

@@ -10,6 +10,7 @@
 <project name="SOLOMON" default="default" basedir=".">
     <description>Builds, tests, and runs the project SOLOMON.</description>
     <import file="nbproject/build-impl.xml"/>
+    <target name="javadoc" description="Skip Javadoc generation"/>
     <!--
 
     There exist several targets which are by default empty and which can be 

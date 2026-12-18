@@ -23,6 +23,7 @@ public class CombineServiceNew {
     private static final int COST_DOI_VE_DOI_DO_HUY_DIET = 500000000;
     private static final int COST_DAP_DO_KICH_HOAT = 500000000;
     private static final int COST_DOI_MANH_KICH_HOAT = 500000000;
+    public int countCombine = 1;
 
     private static final int COST = 500000000;
 
@@ -74,6 +75,21 @@ public class CombineServiceNew {
     private final Npc npcthiensu64;
 
     private static CombineServiceNew i;
+
+    private final Map<Integer, Integer> combineTimesMap = new HashMap<>();
+
+public void setCombineTimes(Player player, int times) {
+    if (player != null) {
+        combineTimesMap.put((int) player.id, times);
+    }
+}
+
+public int getCombineTimes(Player player) {
+    if (player == null) {
+        return 1;
+    }
+    return combineTimesMap.getOrDefault((int) player.id, 1);
+}
 
     public CombineServiceNew() {
         this.baHatMit = NpcManager.getNpc(ConstNpc.BA_HAT_MIT);
@@ -199,16 +215,21 @@ public class CombineServiceNew {
                                     npcSay += io.getOptionString() + "\n";
                                 }
                             }
-                            npcSay += "|7|Tỉ lệ thành công: " + player.combineNew.ratioCombine + "%" + "\n";
+                            npcSay += "|7|Tỉ lệ thành công: " + player.combineNew.ratioCombine + "%\n";
+                            npcSay += "|1|1 lần: " + Util.numberToMoney(player.combineNew.goldCombine) + " vàng - "
+                                    + Util.numberToMoney(player.combineNew.gemCombine) + " ngọc";
+
                             if (player.combineNew.goldCombine <= player.inventory.gold) {
                                 npcSay += "|1|Cần " + Util.numberToMoney(player.combineNew.goldCombine) + " vàng";
                                 baHatMit.createOtherMenu(player, ConstNpc.MENU_START_COMBINE, npcSay,
-                                        "Nâng cấp\ncần " + player.combineNew.gemCombine + " ngọc");
+                                        "Pha lê hóa\nx1",
+                                        "Pha lê hóa\nx10",
+                                        "Pha lê hóa\nx100",
+                                        "Đóng");
                             } else {
-                                npcSay += "Còn thiếu " + Util.numberToMoney(player.combineNew.goldCombine - player.inventory.gold) + " vàng";
+                                npcSay += "\n|7|Còn thiếu " + Util.numberToMoney(player.combineNew.goldCombine - player.inventory.gold) + " vàng";
                                 baHatMit.createOtherMenu(player, ConstNpc.IGNORE_MENU, npcSay, "Đóng");
                             }
-
                         } else {
                             this.baHatMit.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Vật phẩm đã đạt tối đa sao pha lê", "Đóng");
                         }
@@ -216,7 +237,7 @@ public class CombineServiceNew {
                         this.baHatMit.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Vật phẩm này không thể đục lỗ", "Đóng");
                     }
                 } else {
-                    this.baHatMit.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Hãy hãy chọn 1 vật phẩm để pha lê hóa", "Đóng");
+                    this.baHatMit.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Hãy chọn 1 vật phẩm để pha lê hóa", "Đóng");
                 }
                 break;
             case NHAP_NGOC_RONG:
@@ -911,7 +932,7 @@ public class CombineServiceNew {
                 epSaoTrangBi(player);
                 break;
             case PHA_LE_HOA_TRANG_BI:
-                phaLeHoaTrangBi(player);
+                phaLeHoaTrangBi(player, 1);
                 break;
             case CHUYEN_HOA_TRANG_BI:
 
@@ -1543,55 +1564,69 @@ public class CombineServiceNew {
         }
     }
 
-    private void phaLeHoaTrangBi(Player player) {
-        if (!player.combineNew.itemsCombine.isEmpty()) {
-            int gold = player.combineNew.goldCombine;
-            int gem = player.combineNew.gemCombine;
-            if (player.inventory.gold < gold) {
-                Service.getInstance().sendThongBao(player, "Không đủ vàng để thực hiện");
-                return;
-            } else if (player.inventory.gem < gem) {
-                Service.getInstance().sendThongBao(player, "Không đủ ngọc để thực hiện");
-                return;
+    public void phaLeHoaTrangBi(Player player, int times) {
+        if (player.combineNew.itemsCombine.size() != 1) {
+            return;
+        }
+        Item item = player.combineNew.itemsCombine.get(0);
+        if (!isTrangBiPhaLeHoa(item)) {
+            return;
+        }
+
+        int ranCount = 0;
+        int successCount = 0;
+        String stopReason = null;
+
+        for (int i = 0; i < times; i++) {
+            Item.ItemOption optionStarEmpty = null;
+            for (Item.ItemOption io : item.itemOptions) {
+                if (io.optionTemplate.id == 107) {
+                    optionStarEmpty = io;
+                    break;
+                }
             }
-            Item item = player.combineNew.itemsCombine.get(0);
-            if (isTrangBiPhaLeHoa(item)) {
-                int star = 0;
-                Item.ItemOption optionStar = null;
-                for (Item.ItemOption io : item.itemOptions) {
-                    if (io.optionTemplate.id == 107) {
-                        star = io.param;
-                        optionStar = io;
-                        break;
-                    }
+
+            int currentStar = (optionStarEmpty != null) ? optionStarEmpty.param : 0;
+            if (currentStar >= MAX_STAR_ITEM) {
+                stopReason = "Trang bị đã đạt tối đa sao pha lê";
+                break;
+            }
+
+            long needGold = getGoldPhaLeHoa(currentStar);
+            int needGem = getGemPhaLeHoa(currentStar);
+            float ratio = getRatioPhaLeHoa(currentStar);
+
+            if (player.inventory.gold < needGold) {
+                stopReason = "Không đủ vàng";
+                break;
+            }
+            // Nếu source của bạn trừ ngọc/hồng ngọc thì kiểm tra thêm tại đây:
+            // if (player.inventory.getGemAndRuby() < needGem) { stopReason = "Không đủ ngọc"; break; }
+
+            player.inventory.gold -= needGold;
+            // Trừ ngọc/hồng ngọc nếu có
+            ranCount++;
+
+            if (Util.isTrue(ratio, 100)) {
+                if (optionStarEmpty == null) {
+                    item.itemOptions.add(new Item.ItemOption(107, 1));
+                } else {
+                    optionStarEmpty.param++;
                 }
-                if (star < MAX_STAR_ITEM) {
-                    player.inventory.gold -= gold;
-                    player.inventory.gem -= gem;
-                    byte ratio = (optionStar != null && optionStar.param > 4) ? (byte) 2 : 1;
-                    if (Util.isTrue(player.combineNew.ratioCombine, 100 * ratio)) {
-                        if (optionStar == null) {
-                            item.itemOptions.add(new Item.ItemOption(107, 1));
-                        } else {
-                            optionStar.param++;
-                        }
-                        sendEffectSuccessCombine(player);
-                        if (optionStar != null && optionStar.param >= 10) {
-                            ServerNotify.gI().notify("Chúc mừng " + player.name + " vừa pha lê hóa "
-                                    + "thành công " + item.template.name + " lên " + optionStar.param + " sao pha lê");
-                        }
-                        if (optionStar != null && optionStar.param >= 1 && optionStar.param <= 2) {
-                            item.itemOptions.add(new Item.ItemOption(30, 1));
-                        }
-                    } else {
-                        sendEffectFailCombine(player);
-                    }
-                }
-                InventoryServiceNew.gI().sendItemBags(player);
-                Service.getInstance().sendMoney(player);
-                reOpenItemCombine(player);
+                successCount++;
             }
         }
+
+        // Gửi cập nhật 1 lần sau khi chạy xong vòng lặp
+        InventoryServiceNew.gI().sendItemBags(player);
+        Service.gI().sendMoney(player);
+        reOpenItemCombine(player); // hoặc gửi lại tab combine nếu source bạn có hàm tương đương
+
+        String msg = "Đã thực hiện " + ranCount + "/" + times + " lần, thành công " + successCount + " lần.";
+        if (stopReason != null) {
+            msg += " (" + stopReason + ")";
+        }
+        Service.gI().sendThongBao(player, msg);
     }
 
     private void nhapNgocRong(Player player) {

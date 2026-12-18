@@ -11,7 +11,7 @@ services:
       MYSQL_ROOT_PASSWORD: nro123
       MYSQL_DATABASE: nro
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - nro_mysql_data:/var/lib/mysql
       - ./docker/init/00-prepare.sql:/docker-entrypoint-initdb.d/00-prepare.sql

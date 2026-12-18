@@ -20,6 +20,7 @@ import com.girlkun.services.InventoryServiceNew;
 import com.girlkun.services.ItemService;
 //import com.girlkun.services.NapThe;
 import com.girlkun.services.NpcService;
+import com.girlkun.services.PlayerService;
 import com.girlkun.utils.Util;
 
 import java.util.HashMap;
@@ -61,6 +62,78 @@ public class Input {
     private Input() {
 
     }
+
+    // 1. Khai báo hằng số form mới trong Input.java (chọn số chưa bị trùng)
+public static final int SET_BASE_STATS = 999;
+
+public static final int TARGET_STAT = 998;
+
+// Lưu loại chỉ số đang chọn (0: HP, 1: KI, 2: SD) vào player.iDMark hoặc biến tạm nếu cần
+public void createFormTargetStat(Player player, byte statType) {
+    // Gắn statType vào player (ví dụ player.iDMark.setTypeChangeFlag(statType) hoặc field tương đương)
+    createForm(player, TARGET_STAT, "Nhập chỉ số mong muốn",
+            new SubInput("Chỉ số mục tiêu", NUMERIC));
+}
+
+// 2. Hàm mở form nhập 3 chỉ số
+public void createFormSetBaseStats(Player player) {
+    createForm(player, SET_BASE_STATS, "Tăng tới chỉ số chỉ định",
+            new SubInput("Máu gốc (HP) mục tiêu", NUMERIC),
+            new SubInput("KI gốc (MP) mục tiêu", NUMERIC),
+            new SubInput("Sức đánh gốc (SD) mục tiêu", NUMERIC));
+}
+public void setBaseStatsToTarget(Player player, long targetHpG, long targetMpG, long targetDameG) {
+    if (player == null || player.nPoint == null) {
+        return;
+    }
+    if (targetHpG > 0 && player.nPoint.hpg < targetHpG) {
+        player.nPoint.hpg = targetHpG;
+    }
+    if (targetMpG > 0 && player.nPoint.mpg < targetMpG) {
+        player.nPoint.mpg = targetMpG;
+    }
+    if (targetDameG > 0 && player.nPoint.dameg < targetDameG) {
+        player.nPoint.dameg = targetDameG;
+    }
+
+    player.nPoint.calPoint();
+    player.nPoint.setHp(player.nPoint.hpMax);
+    player.nPoint.setMp(player.nPoint.mpMax);
+
+    Service.getInstance().point(player);
+    PlayerService.gI().sendInfoHpMp(player);
+    Service.getInstance().sendMoney(player);
+    Service.getInstance().sendThongBao(player,
+            "Đã tăng chỉ số gốc -> HP: " + player.nPoint.hpg
+            + " | KI: " + player.nPoint.mpg
+            + " | SD: " + player.nPoint.dameg);
+}
+public void setBaseStatsToTarget(Player player, int targetHpG, int targetMpG, int targetDameG) {
+    if (player == null || player.nPoint == null) {
+        return;
+    }
+    if (targetHpG > 0 && player.nPoint.hpg < targetHpG) {
+        player.nPoint.hpg = targetHpG;
+    }
+    if (targetMpG > 0 && player.nPoint.mpg < targetMpG) {
+        player.nPoint.mpg = targetMpG;
+    }
+    if (targetDameG > 0 && player.nPoint.dameg < targetDameG) {
+        player.nPoint.dameg = targetDameG;
+    }
+
+    player.nPoint.calPoint();
+    player.nPoint.setHp(player.nPoint.hpMax);
+    player.nPoint.setMp(player.nPoint.mpMax);
+
+    Service.getInstance().point(player);
+    PlayerService.gI().sendInfoHpMp(player);
+    Service.getInstance().sendMoney(player);
+    Service.getInstance().sendThongBao(player,
+            "Đã tăng chỉ số gốc -> HP: " + player.nPoint.hpg
+            + " | KI: " + player.nPoint.mpg
+            + " | SD: " + player.nPoint.dameg);
+}   
 
     public static Input gI() {
         if (intance == null) {
@@ -745,6 +818,35 @@ public class Input {
                                 + " đổi " + soxu + " XU\nBạn cần thêm " + (player.getSession().vnd - soxu * 1000));
                     }
                     break;
+                case SET_BASE_STATS: {
+                try {
+                    if (text.length < 3) {
+                        Service.getInstance().sendThongBao(player, "Thiếu dữ liệu nhập!");
+                        break;
+                    }
+                    long hpTarget = Long.parseLong(text[0].trim());
+                    long mpTarget = Long.parseLong(text[1].trim());
+                    long dameTarget = Long.parseLong(text[2].trim());
+                    setBaseStatsToTarget(player, hpTarget, mpTarget, dameTarget);
+                } catch (NumberFormatException e) {
+                    Service.getInstance().sendThongBao(player, "Vui lòng nhập số hợp lệ!");
+                }
+                break;
+            }
+            case TARGET_STAT: {
+                try {
+                    if (text.length < 1) {
+                        Service.getInstance().sendThongBao(player, "Thiếu dữ liệu nhập!");
+                        break;
+                    }
+                    long target = Long.parseLong(text[0].trim());
+                    byte statType = 2; // 0: HP gốc, 1: KI gốc, 2: Sức đánh gốc
+                    player.nPoint.increaseStatToTarget(player, statType, target);
+                } catch (NumberFormatException e) {
+                    Service.getInstance().sendThongBao(player, "Vui lòng nhập số hợp lệ!");
+                }
+                break;
+            }
 
             }
         } catch (Exception e) {

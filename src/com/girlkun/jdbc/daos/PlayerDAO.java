@@ -9,6 +9,7 @@ import com.girlkun.models.player.Fusion;
 import com.girlkun.models.player.Inventory;
 import com.girlkun.models.player.Player;
 import com.girlkun.models.skill.Skill;
+import com.girlkun.models.task.SubTaskMain;
 import com.girlkun.server.Manager;
 import com.girlkun.services.InventoryServiceNew;
 import com.girlkun.services.ItemTimeService;
@@ -611,12 +612,43 @@ public class PlayerDAO {
                 String itemTimesieucap = dataArray.toJSONString();
                 dataArray.clear();
 
+                //data nhiệm vụ cũ
+                // dataArray.add(player.playerTask.taskMain.id);
+                // dataArray.add(player.playerTask.taskMain.index);
+                // dataArray.add(player.playerTask.taskMain.subTasks.get(player.playerTask.taskMain.index).count);
+                // String task = dataArray.toJSONString();
+                // dataArray.clear();
+                //Data nv mới 
                 //data nhiệm vụ
-                dataArray.add(player.playerTask.taskMain.id);
-                dataArray.add(player.playerTask.taskMain.index);
-                dataArray.add(player.playerTask.taskMain.subTasks.get(player.playerTask.taskMain.index).count);
-                String task = dataArray.toJSONString();
-                dataArray.clear();
+                    int taskId = 0;
+                    int taskIndex = 0;
+                    int taskCount = 0;
+
+                    if (player.playerTask != null && player.playerTask.taskMain != null) {
+                        taskId = player.playerTask.taskMain.id;
+                        taskIndex = player.playerTask.taskMain.index;
+                        List<SubTaskMain> subTasks = player.playerTask.taskMain.subTasks;
+
+                        if (subTasks != null && !subTasks.isEmpty()) {
+                            if (taskIndex < 0) {
+                                taskIndex = 0;
+                            } else if (taskIndex >= subTasks.size()) {
+                                taskIndex = subTasks.size() - 1;
+                            }
+                            SubTaskMain sub = subTasks.get(taskIndex);
+                            if (sub != null) {
+                                taskCount = sub.count;
+                            }
+                        } else {
+                            taskIndex = 0;
+                        }
+                    }
+
+                    dataArray.add(taskId);
+                    dataArray.add(taskIndex);
+                    dataArray.add(taskCount);
+                    String task = dataArray.toJSONString();
+dataArray.clear();
 
                 //data nhiệm vụ hàng ngày
                 dataArray.add(player.playerTask.sideTask.template != null ? player.playerTask.sideTask.template.id : -1);

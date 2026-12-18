@@ -1754,64 +1754,39 @@ public class NpcFactory {
                                 ChangeMapService.gI().changeMapBySpaceShip(player, 170, -1, -1);
                                 break;
                         }
-                    }
-                } else if (player.iDMark.getIndexMenu() == ConstNpc.QUA_TAN_THU) {
-                    switch (select) {
-                        case 0:
-//                                        if (!player.gift.gemTanThu) {
-                            if (true) {
-                                player.inventory.gem = 100000;
-                                Service.getInstance().sendMoney(player);
-                                Service.getInstance().sendThongBao(player, "Bạn vừa nhận được 100K ngọc xanh");
-                                player.gift.gemTanThu = true;
-                            } else {
-                                this.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Con đã nhận phần quà này rồi mà",
-                                        "Đóng");
-                            }
-                            break;
-//                            case 1:
-//                                if (nhanVang) {
-//                                    player.inventory.gold = Inventory.LIMIT_GOLD;
-//                                    Service.getInstance().sendMoney(player);
-//                                    Service.getInstance().sendThongBao(player, "Bạn vừa nhận được 2 tỉ vàng");
-//                                } else {
-//                                    this.npcChat("");
-//                                }
-//                                break;
-                        case 1:
-                            if (nhanDeTu) {
-                                if (player.pet == null) {
-                                    PetService.gI().createNormalPet(player);
-                                    Service.getInstance().sendThongBao(player, "Bạn vừa nhận được đệ tử");
+                    } else if (player.iDMark.getIndexMenu() == ConstNpc.QUA_TAN_THU) {
+                        switch (select) {
+                            case 0:
+                                if (true) {
+                                    player.inventory.gem = 100000;
+                                    Service.getInstance().sendMoney(player);
+                                    Service.getInstance().sendThongBao(player, "Bạn vừa nhận được 100K ngọc xanh");
+                                    player.gift.gemTanThu = true;
                                 } else {
-                                    this.npcChat("Con đã nhận đệ tử rồi");
+                                    this.createOtherMenu(player, ConstNpc.IGNORE_MENU, "Con đã nhận phần quà này rồi mà",
+                                            "Đóng");
                                 }
-                            }
-                            break;
+                                break;
+                            case 1:
+                                if (nhanDeTu) {
+                                    if (player.pet == null) {
+                                        PetService.gI().createNormalPet(player);
+                                        Service.getInstance().sendThongBao(player, "Bạn vừa nhận được đệ tử");
+                                    } else {
+                                        this.npcChat("Con đã nhận đệ tử rồi");
+                                    }
+                                }
+                                break;
+                        }
+                    } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_PHAN_THUONG) {
+                        switch (select) {
+                            case 0:
+                                ShopServiceNew.gI().opendShop(player, "ITEMS_REWARD", true);
+                                break;
+                        }
+                    } else if (player.iDMark.getIndexMenu() == ConstNpc.NAP_THE) {
+                        Input.gI().createFormNapThe(player, (byte) select);
                     }
-                } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_PHAN_THUONG) {
-                    switch (select) {
-                        case 0:
-                            ShopServiceNew.gI().opendShop(player, "ITEMS_REWARD", true);
-                            break;
-//                            case 1:
-//                                if (player.getSession().goldBar > 0) {
-//                                    if (InventoryServiceNew.gI().getCountEmptyBag(player) > 0) {
-//                                        int quantity = player.getSession().goldBar;
-//                                        Item goldBar = ItemService.gI().createNewItem((short) 457, quantity);
-//                                        InventoryServiceNew.gI().addItemBag(player, goldBar);
-//                                        InventoryServiceNew.gI().sendItemBags(player);
-//                                        this.npcChat(player, "Ông đã để " + quantity + " thỏi vàng vào hành trang con rồi đấy");
-//                                        PlayerDAO.subGoldBar(player, quantity);
-//                                        player.getSession().goldBar = 0;
-//                                    } else {
-//                                        this.npcChat(player, "Con phải có ít nhất 1 ô trống trong hành trang ông mới đưa cho con được");
-//                                    }
-//                                }
-//                                break;
-                    }
-                } else if (player.iDMark.getIndexMenu() == ConstNpc.NAP_THE) {
-                    Input.gI().createFormNapThe(player, (byte) select);
                 }
             }
         };
@@ -2380,23 +2355,31 @@ public class NpcFactory {
                                     break;
                             }
                         } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_START_COMBINE) {
-                            switch (player.combineNew.typeCombine) {
-                                case CombineServiceNew.EP_SAO_TRANG_BI:
-                                case CombineServiceNew.AN_TRANG_BI:
-                                case CombineServiceNew.PHA_LE_HOA_TRANG_BI:
-                                case CombineServiceNew.CHUYEN_HOA_TRANG_BI:
-                                case CombineServiceNew.PHAP_SU_HOA:
-                                case CombineServiceNew.TAY_PHAP_SU:
-                                case CombineServiceNew.NANG_CAP_CHAN_MENH:
-                                case CombineServiceNew.CHUYEN_HOA_DO_HUY_DIET:
-                                case CombineServiceNew.RANDOM_SKH:
-                                case CombineServiceNew.GIA_HAN_VAT_PHAM:
-                                    if (select == 0) {
-                                        CombineServiceNew.gI().startCombine(player);
-                                    }
-                                    break;
-                            }
-                        } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_CHUYEN_HOA_DO_HUY_DIET) {
+                                switch (player.combineNew.typeCombine) {
+                                    case CombineServiceNew.PHA_LE_HOA_TRANG_BI:
+                                        if (select == 0) {
+                                            CombineServiceNew.gI().phaLeHoaTrangBi(player, 1);
+                                        } else if (select == 1) {
+                                            CombineServiceNew.gI().phaLeHoaTrangBi(player, 10);
+                                        } else if (select == 2) {
+                                            CombineServiceNew.gI().phaLeHoaTrangBi(player, 100);
+                                        }
+                                        break;
+                                    case CombineServiceNew.EP_SAO_TRANG_BI:
+                                    case CombineServiceNew.AN_TRANG_BI:
+                                    case CombineServiceNew.CHUYEN_HOA_TRANG_BI:
+                                    case CombineServiceNew.PHAP_SU_HOA:
+                                    case CombineServiceNew.TAY_PHAP_SU:
+                                    case CombineServiceNew.NANG_CAP_CHAN_MENH:
+                                    case CombineServiceNew.CHUYEN_HOA_DO_HUY_DIET:
+                                    case CombineServiceNew.RANDOM_SKH:
+                                    case CombineServiceNew.GIA_HAN_VAT_PHAM:
+                                        if (select == 0) {
+                                            CombineServiceNew.gI().startCombine(player);
+                                        }
+                                        break;
+                                }
+                            } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_CHUYEN_HOA_DO_HUY_DIET) {
                             if (select == 0) {
                                 CombineServiceNew.gI().startCombine(player);
                             }
@@ -5406,78 +5389,95 @@ public static Npc Potage(int mapId, int status, int cx, int cy, int tempId, int 
                         break;
                     case ConstNpc.BAN_NHIEU_THOI_VANG:
                         Item thoivang = InventoryServiceNew.gI().findItemBag(player, 457);
+                        final long GIA_THOI_VANG = 500_000_000L;
+                        final long MAX_GOLD = 1_000_000_000_000L; // 1.000 tỷ
+
                         switch (select) {
-                            case 0:
-                                if (select == 0 && (thoivang == null || thoivang.quantity < 1) && player.inventory.gold <= 950_000_000_000L) {
+                            case 0: // Bán X1
+                                if (thoivang == null || thoivang.quantity < 1) {
                                     Service.gI().sendThongBao(player, "Cần có đủ 1 Thỏi\nvàng để thực hiện");
                                     return;
                                 }
-                                if (select == 0 && thoivang != null && thoivang.quantity >= 1 && player.inventory.gold > 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 10 tỷ");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 1 && player.inventory.gold <= 950_000_000_000L) {
-                                    player.inventory.gold += 500_000_000;
-                                    Service.gI().sendThongBao(player, "|4|Bạn nhận được 500 Triệu Vàng");
-                                    InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 1);
-                                    InventoryServiceNew.gI().sendItemBags(player);
-                                    Service.gI().sendMoney(player);
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if ((thoivang == null || thoivang.quantity < 5) && player.inventory.gold <= 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Cần có đủ 5 Thỏi\nvàng để thực hiện");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 5 && player.inventory.gold > 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 10 tỷ");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 5 && player.inventory.gold <= 950_000_000_000L) {
-                                    player.inventory.gold += 2_500_000_000L;
-                                    Service.gI().sendThongBao(player, "|4|Bạn nhận được 2,5 Tỷ Vàng");
-                                    Service.gI().sendMoney(player);
-                                    InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 5);
-                                    InventoryServiceNew.gI().sendItemBags(player);
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if ((thoivang == null || thoivang.quantity < 10) && player.inventory.gold < 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Cần có đủ 10 Thỏi\nvàng để thực hiện");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 10 && player.inventory.gold > 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 10 tỷ");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 10 && player.inventory.gold <= 950_000_000_000L) {
-                                    player.inventory.gold += 5_000_000_000L;
-                                    Service.gI().sendThongBao(player, "|4|Bạn nhận được 5 Tỷ Vàng");
-                                    Service.gI().sendMoney(player);
-                                    InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 10);
-                                    InventoryServiceNew.gI().sendItemBags(player);
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if ((thoivang == null || thoivang.quantity < 100) && player.inventory.gold <= 950_000_000_000L) {
-                                    Service.gI().sendThongBao(player, "Cần có đủ 100 Thỏi\nvàng để thực hiện");
-                                    return;
-                                }
-                                if (thoivang != null && thoivang.quantity >= 100 && player.inventory.gold > 950_000_000_000L) {
+                                if (player.inventory.gold + 500_000_000L > MAX_GOLD) {
                                     Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 1000 tỷ");
                                     return;
                                 }
-                                if (thoivang != null && thoivang.quantity >= 100 && player.inventory.gold <= 950_000_000_000L) {
-                                    player.inventory.gold += 50_000_000_000L;
-                                    Service.gI().sendThongBao(player, "|4|Bạn nhận được 50 Tỷ Vàng");
-                                    Service.gI().sendMoney(player);
-                                    InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 100);
-                                    InventoryServiceNew.gI().sendItemBags(player);
-                                    break;
+                                player.inventory.gold += 500_000_000L;
+                                InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 1);
+                                InventoryServiceNew.gI().sendItemBags(player);
+                                Service.gI().sendMoney(player);
+                                Service.gI().sendThongBao(player, "|4|Bạn nhận được 500 Triệu Vàng");
+                                break;
+
+                            case 1: // Bán X5
+                                if (thoivang == null || thoivang.quantity < 5) {
+                                    Service.gI().sendThongBao(player, "Cần có đủ 5 Thỏi\nvàng để thực hiện");
+                                    return;
                                 }
+                                if (player.inventory.gold + 2_500_000_000L > MAX_GOLD) {
+                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 1000 tỷ");
+                                    return;
+                                }
+                                player.inventory.gold += 2_500_000_000L;
+                                InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 5);
+                                InventoryServiceNew.gI().sendItemBags(player);
+                                Service.gI().sendMoney(player);
+                                Service.gI().sendThongBao(player, "|4|Bạn nhận được 2,5 Tỷ Vàng");
+                                break;
+
+                            case 2: // Bán X10
+                                if (thoivang == null || thoivang.quantity < 10) {
+                                    Service.gI().sendThongBao(player, "Cần có đủ 10 Thỏi\nvàng để thực hiện");
+                                    return;
+                                }
+                                if (player.inventory.gold + 5_000_000_000L > MAX_GOLD) {
+                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 1000 tỷ");
+                                    return;
+                                }
+                                player.inventory.gold += 5_000_000_000L;
+                                InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 10);
+                                InventoryServiceNew.gI().sendItemBags(player);
+                                Service.gI().sendMoney(player);
+                                Service.gI().sendThongBao(player, "|4|Bạn nhận được 5 Tỷ Vàng");
+                                break;
+
+                            case 3: // Bán X100
+                                if (thoivang == null || thoivang.quantity < 100) {
+                                    Service.gI().sendThongBao(player, "Cần có đủ 100 Thỏi\nvàng để thực hiện");
+                                    return;
+                                }
+                                if (player.inventory.gold + 50_000_000_000L > MAX_GOLD) {
+                                    Service.gI().sendThongBao(player, "Số vàng sau khi bán vượt quá 1000 tỷ");
+                                    return;
+                                }
+                                player.inventory.gold += 50_000_000_000L;
+                                InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, 100);
+                                InventoryServiceNew.gI().sendItemBags(player);
+                                Service.gI().sendMoney(player);
+                                Service.gI().sendThongBao(player, "|4|Bạn nhận được 50 Tỷ Vàng");
+                                break;
+
+                            case 4: // Bán tất cả
+                                if (thoivang == null || thoivang.quantity < 1) {
+                                    Service.gI().sendThongBao(player, "Bạn không có Thỏi vàng nào để bán");
+                                    return;
+                                }
+                                long goldConTrong = MAX_GOLD - player.inventory.gold;
+                                if (goldConTrong < GIA_THOI_VANG) {
+                                    Service.gI().sendThongBao(player, "Số vàng đã đạt giới hạn 1000 tỷ");
+                                    return;
+                                }
+                                // Tính số thỏi tối đa có thể bán mà không làm tràn mốc 1000 tỷ
+                                int maxCoTheBan = (int) Math.min(Integer.MAX_VALUE, goldConTrong / GIA_THOI_VANG);
+                                int soLuongBan = Math.min(thoivang.quantity, maxCoTheBan);
+                                long tongVangNhan = (long) soLuongBan * GIA_THOI_VANG;
+
+                                player.inventory.gold += tongVangNhan;
+                                InventoryServiceNew.gI().subQuantityItemsBag(player, thoivang, soLuongBan);
+                                InventoryServiceNew.gI().sendItemBags(player);
+                                Service.gI().sendMoney(player);
+                                Service.gI().sendThongBao(player, "|4|Bạn đã bán " + soLuongBan + " Thỏi vàng và nhận được " + Util.numberToMoney(tongVangNhan) + " Vàng");
+                                break;
                         }
                         break;
                     case ConstNpc.MINI_GAME:

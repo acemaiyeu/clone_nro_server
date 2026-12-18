@@ -137,15 +137,17 @@ public class BossManager implements Runnable {
             this.createBoss(BossID.BOSS_ZENO);
             this.createBoss(BossID.COOLER);
             this.createBoss(BossID.BOSS_BOSSMOON);
+            this.createBoss(BossID.BOSS_CHIENTHAN);
             this.createBoss(BossID.BOSS_NRO1S1);
             this.createBoss(BossID.BOSS_NRO1S2);
             this.createBoss(BossID.BOSS_NRO1S3);
             this.createBoss(BossID.BOSS_NRO1S4);
             this.createBoss(BossID.AN_TROM);
-//            this.createBoss(BossID.BOSS_THOTRANG);
+           this.createBoss(BossID.BOSS_THOTRANG);
         } catch (Exception ex) {
             ex.printStackTrace();
                 System.out.println("loi ne  33      ClassCastException ");
+                return;
         }
         this.loadedBoss = true;
         new Thread(BossManager.I, "Update boss").start();
@@ -226,8 +228,8 @@ public class BossManager implements Runnable {
                     return new Android15();
 //                case BossID.SUPER_ANDROID_17:
 //                    return new SuperAndroid17();              
-//                case BossID.BOSS_CHIENTHAN:
-//                    return new BossChienThan();
+            //    case BossID.BOSS_CHIENTHAN:
+            //        return new BossChienThan();
                 case BossID.BOSS_DETU_BERUS:
                     return new BossDetuBerus();
                 
@@ -266,10 +268,10 @@ public class BossManager implements Runnable {
                     return new Chaien();
                 case BossID.DORAEMON:
                     return new Doraemon();             
-//                case BossID.VUA_COLD:
-//                    return new Kingcold();
-//                case BossID.FIDE_ROBOT:
-//                    return new FideRobot();
+               case BossID.VUA_COLD:
+                   return new Kingcold();
+               case BossID.FIDE_ROBOT:
+                   return new FideRobot();
                 case BossID.COOLER:
                     return new Cooler();
 //                case BossID.ZAMASMAX:
@@ -282,18 +284,18 @@ public class BossManager implements Runnable {
                     return new BlackGokuTl();
                 case BossID.BLACK:
                     return new Black();
-//                 case BossID.BLACK3:
-//                    return new BlackGokuBase();
+                case BossID.BLACK3:
+                   return new BlackGokuBase();
                 case BossID.SUPER_BLACK_GOKU:
                     return new BlackGokuBase(); 
                 case BossID.XEN_CON_1:
                     return new Xencon();
-//                case BossID.MABU:
-//                    return new Mabu();
+            //    case BossID.MABU:
+            //        return new Mabu();
                 case BossID.TDST:
                     return new TDST();         
-//                case BossID.SONGOKU_TA_AC:
-//                    return new SongokuTaAc();
+               case BossID.SONGOKU_TA_AC:
+                   return new SongokuTaAc();
                 case BossID.BROLY:
                     return new Broly();
                 case BossID.BROLYA:
@@ -304,7 +306,7 @@ public class BossManager implements Runnable {
                     return null;
             }
         } catch (Exception e) {
-//                System.out.println("        loi boss");
+               System.out.println("        loi boss");
             return null;
         }
     }
@@ -429,6 +431,7 @@ public class BossManager implements Runnable {
                 return;
             }
             Boss k = null;
+            System.out.println("Callboss mapId = "+ mapId);
             switch (mapId) {
                 case 85:
                     k = BossManager.gI().createBoss(BossID.Rong_1Sao);

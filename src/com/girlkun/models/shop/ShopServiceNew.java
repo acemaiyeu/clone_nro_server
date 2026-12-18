@@ -582,8 +582,11 @@ public class ShopServiceNew {
                     + "|-1|Theo nguyện vọng góp ý từ các chiến binh, ta được Admin Ngọc Rồng Tabi\n"
                     + "giao cho trọng trách hỗ trợ Bán thỏi vàng số lượng nhiều\n"
                     + "|0|Ngươi muốn bán số lượng bao nhiêu Thỏi vàng?",
-                    "Bán X1\nThỏi vàng\n(500 Triệu)", "Bán X5\nThỏi vàng\n(2 Tỷ 5)", "Bán X10\nThỏi vàng\n(5 Tỷ)",
-                    "Bán X100\nThỏi vàng\n(50 Tỷ)");
+                    "Bán X1\nThỏi vàng\n(500 Triệu)",
+                    "Bán X5\nThỏi vàng\n(2 Tỷ 5)",
+                    "Bán X10\nThỏi vàng\n(5 Tỷ)",
+                    "Bán X100\nThỏi vàng\n(50 Tỷ)",
+                    "Bán tất cả\nThỏi vàng");
             return;
         }
         if (item != null && item.isNotNullItem()) {
